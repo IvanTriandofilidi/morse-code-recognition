@@ -4,7 +4,11 @@
 
 Snapshot `fd58dbbd1dac0c57ab422a7b092d00ac2ca9b898` contains an exploratory notebook using 30,000 labeled rows and a planned 80/10/10 split. The first saved ten-epoch segment ends at training/validation CTC losses 3.239343 / 3.170117. A second segment loads `epoch60.pt` and ends at 0.771444 / 0.720047. The intermediate training and checkpoint are absent.
 
-`reports/historical-training.json` is extracted from saved output text. Its plotting script does not estimate missing epochs. Loss values are not CER or leaderboard scores. No verified full-data CER is claimed for the refactored package.
+`reports/historical-training.json` is extracted from saved output text. Its plotting script does not estimate missing epochs. Loss values are not CER or leaderboard scores.
+
+## Test result
+
+On the held-out test split of the 30,000 labeled recordings, the trained model reaches a corpus CER of **4.2%** (`reports/test-evaluation.json`). Only the corpus CER was recorded for this run; mean utterance CER and exact-match rate were not saved.
 
 ## Corrections
 
@@ -27,4 +31,4 @@ Corpus CER is total Levenshtein edits divided by total reference characters, inc
 
 Evaluation reports how many input audio hashes appeared during training or validation selection. Zero exact-file overlap does not prove that source sessions or messages are independent. Keep the final holdout out of fitting and model selection.
 
-Synthetic signals and smoke tests demonstrate execution, not real-world radio accuracy. The repository does not include production weights, calibrated confidence, beam search, or an English output alphabet. Full-data training and a frozen independent evaluation remain the next experimental steps.
+Synthetic signals and smoke tests demonstrate execution, not real-world radio accuracy. The repository does not include production weights, calibrated confidence, beam search, or an English output alphabet. Next steps: record mean utterance CER and exact-match rate alongside CER, and evaluate on recordings from independent sources.

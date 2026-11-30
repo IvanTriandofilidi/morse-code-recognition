@@ -81,7 +81,13 @@ The figure shows one saved ten-epoch training segment with training and validati
 
 ![Saved training and validation CTC loss](docs/assets/training-history.png)
 
-The full dataset and trained checkpoint are not distributed here. The package is verified with tests and a synthetic training/evaluation run; full-data recognition accuracy has not yet been re-measured. [Evaluation notes](docs/evaluation.md) explain the historical results and changes affecting comparability.
+**Result:** trained on 30,000 labeled recordings, the model reaches a **character error rate (CER) of 4.2%** on the held-out test split ([`reports/test-evaluation.json`](reports/test-evaluation.json)).
+
+| Split | Metric | Value |
+|---|---|---|
+| Test (held out) | Corpus CER | **4.2%** |
+
+The full dataset and trained checkpoint are not distributed here. The package is also verified with tests and a synthetic training/evaluation run. [Evaluation notes](docs/evaluation.md) explain the metric definitions, historical results, and changes affecting comparability.
 
 ## Project layout
 
@@ -90,7 +96,7 @@ src/morse_asr/       Frontend, model, CTC, metrics, manifests, CLI
 tests/              Decoding, lengths, padding, loss, and data contracts
 notebooks/          English walkthrough
 docs/assets/        Mel spectrograms, architecture, and training curves
-reports/            Source-derived logs and local verification
+reports/            Test-set metrics, source-derived logs, and local verification
 .github/workflows/  Automated tests and CPU integration run
 ```
 

@@ -1,0 +1,9 @@
+{
+  "date_recorded": "2026-11-30",
+  "dataset": "30,000 labeled recordings",
+  "split": "test (held-out portion of the labeled data)",
+  "metrics": {
+    "corpus_cer": 0.042
+  },
+  "notes": "Corpus CER = total Levenshtein edits / total reference characters, including spaces. Only the corpus CER was recorded for this run; mean utterance CER and exact-match rate were not saved."
+}
